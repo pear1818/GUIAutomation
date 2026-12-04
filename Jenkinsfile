@@ -1,5 +1,7 @@
 pipeline {
-    agent 'docker-maven'
+    agent {
+            label 'docker-maven' // 对应第四步设置的 Labels
+    }
 
     tools {
 //         maven 'maven-3.9'
