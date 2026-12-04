@@ -3,13 +3,13 @@ pipeline {
             label 'docker-maven' // 对应第四步设置的 Labels
     }
 
-    tools {
-//         maven 'maven-3.9'
-        jdk 'jdk17'
-    }
-
     stages {
         stage('Run Tests') {
+            steps {
+                sh 'java -version'
+                sh 'mvn -v'
+            }
+
             steps {
                 echo '执行测试用例...'
                 // 使用 -B 开启批处理模式，避免在 CI 环境中卡住
