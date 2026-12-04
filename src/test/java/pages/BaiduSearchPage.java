@@ -12,13 +12,13 @@ public class BaiduSearchPage {
 
     public BaiduSearchPage(Page page) {
         this.page = page;
-        this.searchInput = page.locator("#chat-textarea");
-        this.searchButton = page.locator("#chat-submit-button");
+        this.searchInput = page.locator("#ti6dpd");
+        this.searchButton = page.locator("//*[text()='AI 模式']");
         this.searchResults = page.locator("#content_left");
     }
 
     public void navigateTo(String url) {
-        page.navigate(url);
+        page.navigate(url, new Page.NavigateOptions().setTimeout(1200_000));
     }
 
     public void search(String keyword) {

@@ -17,7 +17,7 @@ public class SearchSteps {
 
     @Given("用户打开百度首页")
     public void openBaidu() {
-        baiduPage.navigateTo("https://www.baidu.com/");
+        baiduPage.navigateTo("https://google.com.hk");
     }
 
     @When("用户在搜索框输入 {string}")

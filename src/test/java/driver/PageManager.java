@@ -10,8 +10,9 @@ public class PageManager {
     public static void initBrowser() {
         if (playwright == null) {
             playwright = Playwright.create();
+            browser = playwright.chromium().launch();
             browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
-                    .setHeadless(true)
+                    .setHeadless(false)
                     .setChannel("chrome")); // 使用系统安装的 Google Chrome
             System.out.println("浏览器版本" + browser.version());
         }
