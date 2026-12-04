@@ -8,9 +8,6 @@ pipeline {
             steps {
                 sh 'java -version'
                 sh 'mvn -v'
-            }
-
-            steps {
                 echo '执行测试用例...'
                 // 使用 -B 开启批处理模式，避免在 CI 环境中卡住
                 sh 'mvn clean test -B'
