@@ -1,6 +1,7 @@
 package driver;
 
 import com.microsoft.playwright.*;
+import java.util.Arrays;
 
 public class PageManager {
     private static final ThreadLocal<Page> PAGE_THREAD_LOCAL = new ThreadLocal<>();
@@ -10,10 +11,11 @@ public class PageManager {
     public static void initBrowser() {
         if (playwright == null) {
             playwright = Playwright.create();
-            browser = playwright.chromium().launch();
             browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
+                    .setChannel("chrome")// 使用系统安装的 Google Chrome
                     .setHeadless(true)
-                    .setChannel("chrome")); // 使用系统安装的 Google Chrome
+            );
+
             System.out.println("浏览器版本" + browser.version());
         }
     }

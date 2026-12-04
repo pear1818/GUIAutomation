@@ -23,7 +23,7 @@ public class BaiduSearchPage {
 
     public void search(String keyword) {
         searchInput.fill(keyword);
-        searchButton.click();
+        page.keyboard().press("Enter");
     }
 
     public String getResultsText() {
