@@ -11,7 +11,7 @@ public class PageManager {
         if (playwright == null) {
             playwright = Playwright.create();
             browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
-                    .setHeadless(false)
+                    .setHeadless(true)
                     .setChannel("chrome")); // 使用系统安装的 Google Chrome
             System.out.println("浏览器版本" + browser.version());
         }
