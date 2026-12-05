@@ -29,6 +29,21 @@ pipeline {
                ])
 
                archiveArtifacts artifacts: '**/target/surefire-reports/*.xml', allowEmptyArchive: true
+
+               // 发送测试报告邮件（需要安装 Email Extension Plugin 并配置 SMTP）
+               emailext (
+                   subject: "【${currentBuild.currentResult}】${env.JOB_NAME} #${env.BUILD_NUMBER} 测试报告",
+                   body: """
+                       <p>构建结果：<b>${currentBuild.currentResult}</b></p>
+                       <p>项目：${env.JOB_NAME}　构建号：${env.BUILD_NUMBER}</p>
+                       <p>控制台输出：<a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
+                       <p>Allure 报告：<a href="${env.BUILD_URL}allure/">${env.BUILD_URL}allure/</a></p>
+                       <p>Cucumber / JUnit 报告见附件。</p>
+                   """.stripIndent(),
+                   to: 'pear1818@sina.com',
+                   mimeType: 'text/html',
+                   attachmentsPattern: 'target/cucumber-report.html,target/surefire-reports/*.xml'
+               )
            }
            success {
                echo '所有测试通过！'
