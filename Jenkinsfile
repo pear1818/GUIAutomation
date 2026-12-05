@@ -16,19 +16,25 @@ pipeline {
     }
 
     post {
-        always {
-            // 无论测试成功与否，都收集并展示 JUnit 格式的测试报告
-            // Maven Surefire 插件默认将报告生成在 target/surefire-reports 目录下
-            junit testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true
+           always {
+               // 收集 JUnit 报告
+               junit testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true
 
-            // 归档测试报告以便后续查看
-            archiveArtifacts artifacts: '**/target/surefire-reports/*.xml', allowEmptyArchive: true
-        }
-        success {
-            echo '所有测试通过！'
-        }
-        failure {
-            echo '存在失败的测试用例，请检查控制台输出或测试报告。'
-        }
-    }
+               // 生成 Allure 可视化报告
+               allure([
+                   results: [[path: 'target/allure-results']],
+                   reportBuildPolicy: 'ALWAYS',   // 即使构建失败也生成报告
+                   // 如果 Global Tool 里配了多个，指定用哪个
+                   // properties: [tool(name: 'allure-commandline')]
+               ])
+
+               archiveArtifacts artifacts: '**/target/surefire-reports/*.xml', allowEmptyArchive: true
+           }
+           success {
+               echo '所有测试通过！'
+           }
+           failure {
+               echo '存在失败的测试用例，请检查控制台输出或测试报告。'
+           }
+       }
 }

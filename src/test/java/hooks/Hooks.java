@@ -8,7 +8,9 @@ import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
+import io.qameta.allure.Allure;
 
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
@@ -53,6 +55,11 @@ public class Hooks {
             page.screenshot(new Page.ScreenshotOptions()
                     .setPath(Paths.get(dir, fileName))
                     .setFullPage(true));
+
+            // 截图同时附加到 Allure 报告
+            try (InputStream in = Files.newInputStream(Paths.get(dir, fileName))) {
+                Allure.addAttachment("步骤截图", "image/png", in, "png");
+            }
 
             System.out.println("[截图] " + fileName);
 

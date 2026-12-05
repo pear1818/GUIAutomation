@@ -1,7 +1,6 @@
 package driver;
 
 import com.microsoft.playwright.*;
-import java.util.Arrays;
 
 public class PageManager {
     private static final ThreadLocal<Page> PAGE_THREAD_LOCAL = new ThreadLocal<>();

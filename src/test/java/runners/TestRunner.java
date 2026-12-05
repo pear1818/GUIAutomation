@@ -11,6 +11,7 @@ import org.junit.runner.RunWith;
                 "progress",  // 控制台美化输出
                 "html:target/cucumber-report.html", // HTML 报告
                 "json:target/cucumber.json", // JSON 报告（方便 Jenkins 集成）
+                "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm", // Allure 结果收集
         },
         // 添加这个参数解决中文乱码
         monochrome = true
